@@ -28,7 +28,7 @@ public class AuthController {
 
         authService.register(request);
         return ResponseEntity.ok(
-                new RegisterResponse("User registered successfully")
+            new RegisterResponse("User registered successfully")
         );
     }
 
