@@ -1,10 +1,35 @@
+# spring:
+#   application:
+#     name: auth-service
+#   datasource:
+#     url: jdbc:mysql://localhost:3306/readyhire
+#     username: root
+#     password: Password123#
+#   jpa:
+#     hibernate:
+#       ddl-auto: update
+#     show-sql: true
+#     properties:
+#       hibernate:
+#         format_sql: true
+# server:
+#   port: 8081
+# jwt:
+#   secret: hireready-secret-key-very-long-and-secure
+#   expiration: 3600000
+
+server:
+  port: 8081
+
 spring:
   application:
     name: auth-service
+
   datasource:
-    url: jdbc:mysql://localhost:3306/readyhire
-    username: root
-    password: Password123#
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
   jpa:
     hibernate:
       ddl-auto: update
@@ -12,9 +37,13 @@ spring:
     properties:
       hibernate:
         format_sql: true
-server:
-  port: 8081
-jwt:
-  secret: hireready-secret-key-very-long-and-secure
-  expiration: 3600000
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 3600000
